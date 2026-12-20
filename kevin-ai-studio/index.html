@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin AI Studio</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/editor.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">Kevin AI Studio</div>
+    <nav class="nav" id="navSide"></nav>
+    <div class="side-foot"><span class="status-chip" data-status="idle">Memeriksa…</span></div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section class="view" id="view-dashboard">
+      <header class="page-head">
+        <div><h1>Kevin AI Studio</h1><p class="muted">Studio AI pribadi berbasis Google Gemini API.</p></div>
+        <span class="status-chip" data-status="idle">Memeriksa…</span>
+      </header>
+      <div class="cards">
+        <a class="card module-card" href="#/chat"><h3>AI Chat</h3><p class="muted">Percakapan dengan Gemini.</p><p class="activity" data-activity="chat">Belum ada aktivitas.</p></a>
+        <a class="card module-card" href="#/writer"><h3>AI Writer</h3><p class="muted">Studio penulisan dan artikel.</p><p class="activity" data-activity="writer">Belum ada aktivitas.</p></a>
+        <a class="card module-card" href="#/image"><h3>AI Image</h3><p class="muted">Pembuatan gambar dari teks.</p><p class="activity" data-activity="image">Belum ada aktivitas.</p></a>
+        <a class="card module-card" href="#/voice"><h3>AI Voice</h3><p class="muted">Teks menjadi suara.</p><p class="activity" data-activity="voice">Belum ada aktivitas.</p></a>
+      </div>
+    </section>
+
+    <!-- AI CHAT -->
+    <section class="view" id="view-chat">
+      <div class="chat-wrap">
+        <aside class="chat-list" id="chatList">
+          <button class="btn primary" id="chatNew" type="button">Percakapan baru</button>
+          <div id="chatItems"></div>
+        </aside>
+        <div class="chat-main">
+          <div class="chat-top">
+            <button class="btn small mobile-only" id="chatToggleList" type="button">Riwayat</button>
+            <select id="chatModelSel" aria-label="Model Chat"></select>
+            <span class="muted small" id="chatModelInfo"></span>
+          </div>
+          <div class="chat-msgs" id="chatMsgs"></div>
+          <div class="chat-pending" id="chatPending"></div>
+          <div class="chat-input">
+            <button class="btn" id="chatAttach" type="button" title="Lampirkan gambar/dokumen">+</button>
+            <input type="file" id="chatFile" multiple hidden accept="image/png,image/jpeg,image/webp,image/heic,image/heif,application/pdf,.pdf,.txt,.md,.csv,.json,.html,.xml">
+            <textarea id="chatText" rows="1" placeholder="Tulis pesan…"></textarea>
+            <button class="btn primary" id="chatSend" type="button">Kirim</button>
+            <button class="btn danger" id="chatStop" type="button" hidden>Berhenti</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI WRITER -->
+    <section class="view" id="view-writer">
+      <header class="page-head"><h1>AI Writer</h1><span class="muted small" id="wModelInfo"></span></header>
+      <div class="card w-bar">
+        <select id="wDocSel" aria-label="Dokumen"></select>
+        <button class="btn" id="wNew" type="button">Baru</button>
+        <button class="btn" id="wRename" type="button">Ganti nama</button>
+        <button class="btn danger" id="wDelete" type="button">Hapus</button>
+        <select id="wExportSel" aria-label="Format ekspor"><option value="docx">DOCX</option><option value="pdf">PDF</option><option value="md">Markdown (.md)</option><option value="txt">TXT</option></select>
+        <button class="btn" id="wExport" type="button">Ekspor</button>
+        <span class="muted small" id="wSaveState"></span>
+      </div>
+      <div class="w-grid">
+        <div class="w-editor-col">
+          <div class="w-toolbar" id="wToolbar">
+            <select id="wBlock" aria-label="Gaya paragraf"><option value="P">Paragraf</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option></select>
+            <button type="button" class="tb" data-cmd="bold" title="Tebal"><b>B</b></button>
+            <button type="button" class="tb" data-cmd="italic" title="Miring"><i>I</i></button>
+            <button type="button" class="tb" data-cmd="underline" title="Garis bawah"><u>U</u></button>
+            <button type="button" class="tb" data-cmd="insertUnorderedList" title="Daftar butir">• Daftar</button>
+            <button type="button" class="tb" data-cmd="insertOrderedList" title="Daftar nomor">1. Daftar</button>
+            <button type="button" class="tb" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Kutipan">“ ”</button>
+            <button type="button" class="tb" data-cmd="justifyLeft" title="Rata kiri">Kiri</button>
+            <button type="button" class="tb" data-cmd="justifyCenter" title="Rata tengah">Tengah</button>
+            <button type="button" class="tb" data-cmd="justifyRight" title="Rata kanan">Kanan</button>
+            <button type="button" class="tb" data-cmd="justifyFull" title="Rata kiri-kanan">Rata</button>
+            <button type="button" class="tb" data-cmd="undo" title="Urungkan">↶</button>
+            <button type="button" class="tb" data-cmd="redo" title="Ulangi">↷</button>
+          </div>
+          <div id="wEditor" class="editor" contenteditable="true" spellcheck="true"></div>
+          <div class="muted small" id="wCount"></div>
+        </div>
+        <div class="w-ai-col">
+          <div class="card">
+            <h2>Studio AI</h2>
+            <label class="lbl" for="wCat">Kategori</label><select id="wCat"></select>
+            <label class="lbl" for="wTask">Tugas</label><select id="wTask"></select>
+            <p class="muted small" id="wTaskHint"></p>
+            <label class="lbl" for="wKw">Kata kunci (opsional)</label><input id="wKw" type="text" placeholder="mis. jasa backlink murah">
+            <label class="lbl" for="wInstr">Instruksi</label><textarea id="wInstr" rows="4" placeholder="Tulis instruksi Anda sendiri…"></textarea>
+            <div class="row gap"><button class="btn primary" id="wGo" type="button">Hasilkan</button></div>
+          </div>
+          <div class="card">
+            <h2>Editor AI (teks terpilih)</h2>
+            <p class="muted small">Blok sebagian teks di editor, lalu pilih aksi.</p>
+            <select id="wEditAct" aria-label="Aksi">
+              <option value="perbaiki">Memperbaiki</option><option value="ulang">Menulis ulang</option><option value="kembangkan">Mengembangkan</option>
+              <option value="ringkas">Meringkas</option><option value="lanjut">Melanjutkan</option><option value="gaya">Mengubah gaya bahasa</option>
+            </select>
+            <input id="wEditStyle" type="text" placeholder="Gaya bahasa (untuk 'Mengubah gaya bahasa'), mis. formal" style="margin-top:8px">
+            <select id="wEditMode" aria-label="Mode" style="margin-top:8px">
+              <option value="preview">Pratinjau dulu (disarankan)</option><option value="direct">Edit langsung</option>
+            </select>
+            <div class="row gap"><button class="btn primary" id="wEditGo" type="button">Jalankan AI</button></div>
+          </div>
+          <div class="card" id="wResultBox" hidden>
+            <h2>Hasil AI</h2>
+            <p class="muted small" id="wResultInfo"></p>
+            <div class="w-result md" id="wResultBody"></div>
+            <p class="small err" id="wResultErr"></p>
+            <div class="row gap"><button class="btn danger" id="wStop" type="button" hidden>Berhenti</button></div>
+            <div class="row wrap gap" id="wResultActions" hidden>
+              <button class="btn primary" id="wReplace" type="button">Ganti teks terpilih</button>
+              <button class="btn" id="wInsert" type="button">Sisipkan</button>
+              <button class="btn" id="wCopy" type="button">Salin</button>
+              <button class="btn" id="wDiscard" type="button">Buang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI IMAGE -->
+    <section class="view" id="view-image">
+      <header class="page-head"><h1>AI Image</h1></header>
+      <div class="card">
+        <div id="imgModelInfo" class="model-info"></div>
+        <label class="lbl" for="imgPrompt">Deskripsi gambar</label>
+        <textarea id="imgPrompt" rows="3" maxlength="2000" placeholder="Tulis prompt gambar…"></textarea>
+        <div class="model-grid" style="margin-top:8px">
+          <select id="imgRatio" aria-label="Rasio"><option value="1:1">1:1</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="4:3">4:3</option></select>
+          <select id="imgStyle" aria-label="Gaya"><option value="realistis">Realistis</option><option value="ilustrasi">Ilustrasi</option><option value="anime">Anime</option><option value="3d">3D</option><option value="sinematik">Sinematik</option></select>
+        </div>
+        <div class="row wrap gap"><button class="btn primary" id="imgGo" type="button">Buat gambar</button><button class="btn danger" id="imgStop" type="button" hidden>Berhenti</button></div>
+        <p class="muted small" id="imgStatus"></p>
+        <div id="imgResult"></div>
+      </div>
+      <div class="card"><h2>Galeri gambar</h2><div id="imgGallery"></div></div>
+    </section>
+
+    <!-- AI VOICE -->
+    <section class="view" id="view-voice">
+      <header class="page-head"><h1>AI Voice</h1></header>
+      <div class="card">
+        <div id="vcModelInfo" class="model-info"></div>
+        <label class="lbl" for="vcText">Teks narasi</label>
+        <textarea id="vcText" rows="5" placeholder="Tulis teks yang akan dibacakan…"></textarea>
+        <div class="muted small" id="vcCount"></div>
+        <div class="vc-grid">
+          <select id="vcVoice" aria-label="Karakter suara"></select>
+          <select id="vcStyle" aria-label="Gaya"><option value="netral">Gaya: netral</option><option value="ramah">Ramah</option><option value="santai">Santai</option><option value="profesional">Profesional</option><option value="semangat">Bersemangat</option><option value="tenang">Tenang</option></select>
+          <select id="vcSpeed" aria-label="Kecepatan"><option value="normal">Kecepatan: normal</option><option value="lambat">Lambat</option><option value="cepat">Cepat</option></select>
+        </div>
+        <p class="muted small">Gaya dan kecepatan dikendalikan lewat instruksi teks ke model, bukan parameter eksak, sehingga hasilnya bisa bervariasi. Pilihan suara mengikuti daftar umum Gemini TTS; jika model menolak sebuah nama suara, pilih yang lain.</p>
+        <div class="row wrap gap"><button class="btn primary" id="vcGo" type="button">Buat suara</button><button class="btn danger" id="vcStop" type="button" hidden>Berhenti</button></div>
+        <p class="muted small" id="vcStatus"></p>
+        <div id="vcResult"></div>
+      </div>
+      <div class="card"><h2>Galeri audio</h2><div id="vcGallery"></div></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="view" id="view-settings">
+      <header class="page-head"><h1>Pengaturan</h1><span class="status-chip" data-status="idle">Memeriksa…</span></header>
+
+      <div class="card">
+        <h2>API Key Gemini</h2>
+        <div class="warn">API Key disimpan di browser dan dapat dibaca oleh kode frontend serta siapa pun yang memakai perangkat ini. Pendekatan ini hanya cocok untuk pemakaian pribadi, bukan aplikasi publik. Prompt pada tier gratis dapat dipakai Google untuk meningkatkan produknya, jadi jangan kirim data sensitif.</div>
+        <label class="lbl" for="apiKeyInput">API Key</label>
+        <div class="row">
+          <input type="password" id="apiKeyInput" autocomplete="off" spellcheck="false" placeholder="Tempel API Key dari Google AI Studio">
+          <button class="btn" id="btnToggleKey" type="button">Tampilkan</button>
+        </div>
+        <div class="row wrap gap">
+          <button class="btn primary" id="btnSaveKey" type="button">Simpan / Ganti</button>
+          <button class="btn" id="btnTestConn" type="button">Tes Koneksi</button>
+          <button class="btn danger" id="btnDeleteKey" type="button">Hapus</button>
+        </div>
+        <p class="muted small" id="connDetail">Belum ada pemeriksaan.</p>
+      </div>
+
+      <div class="card">
+        <h2>Model Gemini</h2>
+        <p class="muted small">Mode otomatis memilih dari daftar gratis di <code>assets/js/models-config.js</code>. Mode manual memakai model pilihan Anda. Aplikasi tidak pernah berpindah ke model berbayar secara otomatis.</p>
+        <div class="row wrap gap"><button class="btn" id="btnLoadModels" type="button">Muat daftar model dari API</button></div>
+        <p class="muted small" id="modelsInfo"></p>
+        <div id="modelRows"></div>
+      </div>
+
+      <div class="card">
+        <h2>Diagnostik Lingkungan</h2>
+        <p class="muted small">Memeriksa apakah SPCK Live Preview dan browser Anda mendukung fitur yang dibutuhkan.</p>
+        <div class="row wrap gap">
+          <button class="btn" id="btnDiag" type="button">Jalankan diagnostik</button>
+          <button class="btn" id="btnStreamTest" type="button">Uji streaming nyata</button>
+        </div>
+        <ul class="diag" id="diagOut"></ul>
+        <pre class="stream-out" id="streamOut" hidden></pre>
+        <p class="muted small">Uji streaming memakai 1 permintaan kecil ke model Chat dan menghabiskan sedikit kuota.</p>
+      </div>
+
+      <div class="card">
+        <h2>Data Lokal, Backup, dan Pemulihan</h2>
+        <p class="muted small">Semua data tersimpan di browser ini (IndexedDB dan LocalStorage). Menghapus data browser atau situs akan menghilangkan data. Cadangan berupa file ZIP berisi dokumen, percakapan, dan file media. API Key tidak ikut dicadangkan.</p>
+        <div class="row wrap gap">
+          <button class="btn primary" id="btnExport" type="button">Ekspor semua data</button>
+          <button class="btn" id="btnImport" type="button">Impor / pulihkan</button>
+          <input type="file" id="importFile" accept=".zip,application/zip" hidden>
+        </div>
+        <p class="muted small" id="backupInfo"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav" id="navBottom"></nav>
+<div id="toasts" class="toasts"></div>
+
+<script src="assets/js/models-config.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/database.js"></script>
+<script src="assets/js/md.js"></script>
+<script src="assets/js/zip.js"></script>
+<script src="assets/js/exporter.js"></script>
+<script src="assets/js/gemini-api.js"></script>
+<script src="assets/js/model-manager.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/writer.js"></script>
+<script src="assets/js/image.js"></script>
+<script src="assets/js/voice.js"></script>
+<script src="assets/js/backup.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
