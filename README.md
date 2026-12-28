@@ -21,3 +21,4 @@ Aplikasi web pribadi berbasis Gemini API. Frontend murni: tanpa backend, tanpa N
 - ID model di `assets/js/models-config.js` belum terverifikasi ke akun Anda; gunakan "Muat daftar model dari API".
 - Editor memakai `contentEditable` + `execCommand` (didukung Chrome Android, tetapi API ini berstatus deprecated).
 - PDF: teks saja (Helvetica/Courier), tanpa garis bawah dan tanpa karakter di luar Latin-1/WinAnsi (emoji menjadi "?"). DOCX: daftar berupa paragraf berawalan butir, tabel diratakan menjadi baris teks.
+halo
