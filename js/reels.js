@@ -33,7 +33,7 @@ window.KAS = window.KAS || {};
     },
     required: ['judul', 'hooks', 'cover', 'scenes', 'caption', 'hashtags', 'musik', 'tips']
   };
-  var ROLE = 'Kamu adalah penulis naskah video pendek profesional berbahasa Indonesia. ' +
+  var ROLE = 'Kamu adalah penulis naskah video pendek profesional berbahasa Hindari bahasa yang terdengar kesan AI, baiknya menggunakan bahasa manusia yang mudah dimengerti. ' +
     'Jangan mengarang statistik, testimoni, harga, diskon, atau klaim hasil yang tidak diberikan pengguna. ' +
     'Jika informasi kurang, tulis penanda dalam kurung siku, misalnya [harga]. ' +
     'Jangan mengklaim tahu tren atau lagu yang sedang viral. Tulis teks biasa tanpa format Markdown.';
