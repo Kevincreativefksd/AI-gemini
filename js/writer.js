@@ -64,6 +64,7 @@ window.KAS = window.KAS || {};
     });
   }
   function open(doc) {
+    if (st.result) { if (st.ai) st.ai.abort(); st.result.range = null; resultUI(false); }
     st.doc = doc; ed.innerHTML = KAS.sanitize(doc.html || '') || '<p><br></p>'; st.dirty = false; st.range = null; st.rangeText = '';
     KAS.settings.set('writer.current', doc.id); $('#wDocSel').value = doc.id; setState('Dokumen dibuka'); count();
   }

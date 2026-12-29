@@ -4,11 +4,11 @@ Aplikasi web pribadi berbasis Gemini API. Frontend murni: tanpa backend, tanpa N
 
 ## Menjalankan di SPCK
 1. Salin folder `kevin-ai-studio` ke SPCK Editor, buka `index.html`, jalankan **Live Preview**.
-   (Atau buka `kevin-ai-studio-single.html` untuk uji cepat.)
 2. **Pengaturan** → tempel API Key → Simpan → Tes Koneksi → Muat daftar model dari API.
 3. Jalankan **diagnostik** dan **uji streaming nyata** untuk memastikan SPCK mendukung semuanya.
 
 ## Modul
+- **Utas Cuan**: utas jualan dari link Shopee + screenshot, utas tanpa jualan, saran balasan, riwayat (ikut backup), kalkulator target. Memakai API Key dan model AI Writer.
 - **AI Chat**: streaming, tombol Berhenti (hasil sebagian disimpan), riwayat, ganti model manual/otomatis, unggah gambar (PNG/JPG/WEBP/HEIC) dan dokumen (PDF/TXT/MD/CSV/JSON/HTML/XML, maks 10 MB), Markdown, salin jawaban/kode.
 - **AI Writer**: editor rich text, Studio AI (umum, SEO, advertorial, ebook), Editor AI untuk teks terpilih (pratinjau atau edit langsung), simpan otomatis, ekspor TXT/MD/PDF/DOCX.
 - **AI Image**: rasio, gaya, galeri + folder. Generasi gambar NONAKTIF kecuali ada model gambar (tidak ada yang gratis menurut sumber yang diperiksa).

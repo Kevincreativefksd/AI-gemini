@@ -1,6 +1,6 @@
 window.KAS = window.KAS || {};
 (function () {
-  var NAME = 'kevin-ai-studio', VER = 2;
+  var NAME = 'kevin-ai-studio', VER = 3;
   var STORES = {
     conversations: { keyPath: 'id' },
     documents: { keyPath: 'id' },
@@ -8,7 +8,8 @@ window.KAS = window.KAS || {};
     folders: { keyPath: 'id', indexes: ['kind'] },
     activity: { keyPath: 'module' },
     meta: { keyPath: 'key' },
-    scripts: { keyPath: 'id' }
+    scripts: { keyPath: 'id' },
+    threads: { keyPath: 'id' }
   };
   var dbp = null;
 

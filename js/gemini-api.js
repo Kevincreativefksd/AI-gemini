@@ -50,7 +50,7 @@ window.KAS = window.KAS || {};
   }
 
   function partsOf(o) { return o && o.candidates && o.candidates[0] && o.candidates[0].content && o.candidates[0].content.parts || []; }
-  function textOf(o) { return partsOf(o).map(function (p) { return p.text || ''; }).join(''); }
+  function textOf(o) { return partsOf(o).filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join(''); }
   function finishOf(o) { return o && o.candidates && o.candidates[0] && o.candidates[0].finishReason || ''; }
   function blockOf(o) { return o && o.promptFeedback && o.promptFeedback.blockReason || ''; }
   function inline(p) { return p.inlineData || p.inline_data || null; }

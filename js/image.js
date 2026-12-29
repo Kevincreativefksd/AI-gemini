@@ -61,6 +61,7 @@ window.KAS = window.KAS || {};
       $('#imgStop').onclick = function () { if (st.abort) st.abort.abort(); };
       document.addEventListener('kas:models', modelLine);
       modelLine(); gal.refresh();
+      document.addEventListener('kas:folders', function () { var s = $('#imgSaveFolder'); if (s) KAS.gallery.fillFolderSelect(s, 'image', true); });
     }
   };
 })();

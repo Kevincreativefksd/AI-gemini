@@ -104,7 +104,7 @@ window.KAS = window.KAS || {};
     init: function () {
       KAS.nav.init();
       KAS.settings.initUI();
-      ['chat', 'writer', 'reels', 'image', 'voice', 'backup'].forEach(function (m) {
+      ['chat', 'writer', 'reels', 'image', 'voice', 'utas', 'backup'].forEach(function (m) {
         try { KAS[m].init(); } catch (e) { console.error('Init ' + m + ' gagal', e); KAS.toast('Modul ' + m + ' gagal dimuat: ' + e.message, 'error'); }
       });
       KAS.$('#btnDiag').onclick = app.runDiagnostics;

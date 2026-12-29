@@ -9,12 +9,14 @@ KAS.MODELS_CONFIG = {
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', free: true },
     { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', free: true },
     { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', free: true },
-    { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite', free: true }
+    { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite', free: true },
+    { id: 'gemini-flash-latest', label: 'Gemini Flash (alias terbaru)', free: true }
   ],
   writer: [
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', free: true },
     { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', free: true },
-    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', free: true }
+    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', free: true },
+    { id: 'gemini-flash-latest', label: 'Gemini Flash (alias terbaru)', free: true }
   ],
   image: [
     /* Sengaja kosong: model gambar Gemini tidak tersedia di tier gratis menurut sumber yang diperiksa.

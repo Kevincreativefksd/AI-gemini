@@ -36,6 +36,7 @@ window.KAS = window.KAS || {};
         var d = mk('button', 'chat-del', 'Hapus'); d.type = 'button';
         b.onclick = function () { if (st.busy) { KAS.toast('Tunggu proses selesai atau tekan Berhenti.', 'error'); return; } st.conv = c; renderMsgs(); loadList(); $('#chatList').classList.remove('open'); };
         d.onclick = function () {
+          if (st.busy) { KAS.toast('Tunggu proses selesai atau tekan Berhenti.', 'error'); return; }
           KAS.confirm('Hapus percakapan "' + c.title + '"?', 'Hapus').then(function (ok) {
             if (!ok) return;
             KAS.db.getAll('media').then(function (all) {
@@ -129,6 +130,7 @@ window.KAS = window.KAS || {};
     if (!r.id) { KAS.toast(r.reason || 'Tidak ada model Chat.', 'error'); return; }
     if (!KAS.settings.getApiKey()) { KAS.toast('API Key belum diisi. Isi di Pengaturan.', 'error'); return; }
     var files = st.pending.slice(), conv = st.conv, firstMsg = !conv.messages.length;
+    setBusy(true);
     var saveAtt = Promise.all(files.map(function (f) {
       var rec = { id: KAS.uid(), kind: 'chat', convId: conv.id, name: f.name, mime: f.mime, blob: f.blob, created: Date.now() };
       return KAS.db.put('media', rec).then(function () { return { mediaId: rec.id, name: f.name, mime: f.mime, size: f.size }; });
