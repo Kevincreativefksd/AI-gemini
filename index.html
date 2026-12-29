@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/editor.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/reels.css">
 </head>
 <body>
 <div class="app">
@@ -26,6 +27,7 @@
       <div class="cards">
         <a class="card module-card" href="#/chat"><h3>AI Chat</h3><p class="muted">Percakapan dengan Gemini.</p><p class="activity" data-activity="chat">Belum ada aktivitas.</p></a>
         <a class="card module-card" href="#/writer"><h3>AI Writer</h3><p class="muted">Studio penulisan dan artikel.</p><p class="activity" data-activity="writer">Belum ada aktivitas.</p></a>
+        <a class="card module-card" href="#/reels"><h3>Naskah Reels</h3><p class="muted">Naskah video pendek dan teleprompter.</p><p class="activity" data-activity="reels">Belum ada aktivitas.</p></a>
         <a class="card module-card" href="#/image"><h3>AI Image</h3><p class="muted">Pembuatan gambar dari teks.</p><p class="activity" data-activity="image">Belum ada aktivitas.</p></a>
         <a class="card module-card" href="#/voice"><h3>AI Voice</h3><p class="muted">Teks menjadi suara.</p><p class="activity" data-activity="voice">Belum ada aktivitas.</p></a>
       </div>
@@ -129,6 +131,48 @@
       </div>
     </section>
 
+    <!-- NASKAH REELS -->
+    <section class="view" id="view-reels">
+      <header class="page-head"><div><h1>Naskah Reels</h1><p class="muted">Naskah video pendek lengkap dengan storyboard, caption, dan teleprompter.</p></div></header>
+      <div class="card">
+        <div class="r-actions"><select id="rHistory" aria-label="Naskah tersimpan"></select><button class="btn" id="rNew" type="button">Naskah baru</button></div>
+        <label class="lbl" for="rTopic">Topik atau produk</label>
+        <input id="rTopic" type="text" maxlength="200" placeholder="mis. kopi susu literan untuk acara kantor">
+        <label class="lbl" for="rDetail">Fakta dan keunggulan (opsional, agar AI tidak mengarang)</label>
+        <textarea id="rDetail" rows="3" maxlength="3000" placeholder="mis. harga, bahan, promo, pengalaman Anda"></textarea>
+        <div class="r-grid">
+          <div><label class="lbl" for="rAudience">Target penonton</label><input id="rAudience" type="text" maxlength="200" placeholder="mis. karyawan 22-35 tahun"></div>
+          <div><label class="lbl" for="rCta">Ajakan bertindak</label><input id="rCta" type="text" maxlength="200" placeholder="mis. klik link di bio"></div>
+          <div><label class="lbl" for="rPlatform">Platform</label><select id="rPlatform"></select></div>
+          <div><label class="lbl" for="rDuration">Durasi</label><select id="rDuration"></select></div>
+          <div><label class="lbl" for="rGoal">Tujuan</label><select id="rGoal"></select></div>
+          <div><label class="lbl" for="rFormat">Format video</label><select id="rFormat"></select></div>
+          <div><label class="lbl" for="rHook">Jenis hook</label><select id="rHook"></select></div>
+          <div><label class="lbl" for="rTone">Gaya bahasa</label><select id="rTone"></select></div>
+        </div>
+        <div class="row wrap gap"><button class="btn primary" id="rGo" type="button">Buat naskah</button><button class="btn danger" id="rStop" type="button" hidden>Berhenti</button></div>
+        <p class="muted small" id="rStatus" role="status"></p>
+        <div class="model-info" id="rModelInfo"></div>
+      </div>
+      <div id="rResultWrap" hidden>
+        <div class="card">
+          <div class="r-actions">
+            <button class="btn primary" id="rPrompter" type="button">Buka teleprompter</button>
+            <button class="btn" id="rCopyAll" type="button">Salin semua</button>
+            <button class="btn" id="rCopyNarration" type="button">Salin narasi</button>
+            <button class="btn" id="rCopyCaption" type="button">Salin caption</button>
+            <button class="btn" id="rVoice" type="button">Kirim narasi ke AI Voice</button>
+            <button class="btn" id="rWriter" type="button">Kirim ke AI Writer</button>
+            <select id="rExportSel" aria-label="Format ekspor"><option value="docx">DOCX</option><option value="pdf">PDF</option><option value="srt">Subtitle (.srt)</option><option value="md">Markdown (.md)</option><option value="txt">TXT</option></select>
+            <button class="btn" id="rExport" type="button">Ekspor</button>
+            <button class="btn danger" id="rDelete" type="button">Hapus naskah</button>
+          </div>
+          <p class="muted small" id="rSaveState"></p>
+        </div>
+        <div id="rResult"></div>
+      </div>
+    </section>
+
     <!-- AI IMAGE -->
     <section class="view" id="view-image">
       <header class="page-head"><h1>AI Image</h1></header>
@@ -190,7 +234,7 @@
 
       <div class="card">
         <h2>Model Gemini</h2>
-        <p class="muted small">Mode otomatis memilih dari daftar gratis di <code>assets/js/models-config.js</code>. Mode manual memakai model pilihan Anda. Aplikasi tidak pernah berpindah ke model berbayar secara otomatis.</p>
+        <p class="muted small">Mode otomatis memilih dari daftar gratis di <code>js/models-config.js</code>. Mode manual memakai model pilihan Anda. Aplikasi tidak pernah berpindah ke model berbayar secara otomatis.</p>
         <div class="row wrap gap"><button class="btn" id="btnLoadModels" type="button">Muat daftar model dari API</button></div>
         <p class="muted small" id="modelsInfo"></p>
         <div id="modelRows"></div>
@@ -240,6 +284,7 @@
 <script src="js/writer.js"></script>
 <script src="js/image.js"></script>
 <script src="js/voice.js"></script>
+<script src="js/reels.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/app.js"></script>
 </body>

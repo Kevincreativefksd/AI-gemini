@@ -15,10 +15,11 @@ Aplikasi web pribadi berbasis Gemini API. Frontend murni: tanpa backend, tanpa N
 - **AI Voice**: TTS, pilih suara, gaya/kecepatan lewat instruksi teks, pemutar, unduh WAV, galeri + folder.
 - **Backup**: ekspor/impor ZIP (termasuk file media), validasi, konfirmasi sebelum menimpa. API Key tidak pernah ikut.
 
+- **Naskah Reels**: brief (topik, platform, durasi 15-90 detik, format, hook, gaya), storyboard per adegan dengan linimasa dan peringatan narasi terlalu padat, pilihan hook, tulis ulang per adegan, edit langsung + simpan otomatis, teleprompter, kirim ke AI Voice/Writer, ekspor DOCX/PDF/SRT/MD/TXT. Memakai model AI Writer. Waktu subtitle SRT adalah perkiraan; sesuaikan dengan rekaman.
+
 ## Catatan jujur
 - API Key di LocalStorage tidak rahasia; hanya untuk pemakaian pribadi.
 - Data terikat pada alamat Live Preview. Ekspor cadangan secara berkala.
-- ID model di `assets/js/models-config.js` belum terverifikasi ke akun Anda; gunakan "Muat daftar model dari API".
+- ID model di `js/models-config.js` belum terverifikasi ke akun Anda; gunakan "Muat daftar model dari API".
 - Editor memakai `contentEditable` + `execCommand` (didukung Chrome Android, tetapi API ini berstatus deprecated).
 - PDF: teks saja (Helvetica/Courier), tanpa garis bawah dan tanpa karakter di luar Latin-1/WinAnsi (emoji menjadi "?"). DOCX: daftar berupa paragraf berawalan butir, tabel diratakan menjadi baris teks.
-halo

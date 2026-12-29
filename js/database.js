@@ -1,13 +1,14 @@
 window.KAS = window.KAS || {};
 (function () {
-  var NAME = 'kevin-ai-studio', VER = 1;
+  var NAME = 'kevin-ai-studio', VER = 2;
   var STORES = {
     conversations: { keyPath: 'id' },
     documents: { keyPath: 'id' },
     media: { keyPath: 'id', indexes: ['kind', 'folderId'] },
     folders: { keyPath: 'id', indexes: ['kind'] },
     activity: { keyPath: 'module' },
-    meta: { keyPath: 'key' }
+    meta: { keyPath: 'key' },
+    scripts: { keyPath: 'id' }
   };
   var dbp = null;
 
@@ -25,9 +26,12 @@ window.KAS = window.KAS || {};
           }
         });
       };
-      r.onsuccess = function () { res(r.result); };
+      r.onsuccess = function () {
+        r.result.onversionchange = function () { r.result.close(); dbp = null; };
+        res(r.result);
+      };
       r.onerror = function () { rej(r.error || new Error('Gagal membuka IndexedDB.')); };
-      r.onblocked = function () { rej(new Error('IndexedDB diblokir oleh tab lain.')); };
+      r.onblocked = function () { rej(new Error('IndexedDB diblokir oleh tab lain. Tutup tab aplikasi lain lalu muat ulang.')); };
     });
     dbp.catch(function () { dbp = null; });
     return dbp;

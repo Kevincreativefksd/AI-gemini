@@ -160,6 +160,12 @@ window.KAS = window.KAS || {};
   }
 
   KAS.writer = {
+    /* Membuat dokumen baru dari modul lain lalu membukanya */
+    importDoc: function (title, html) {
+      var d = { id: KAS.uid(), title: title, html: KAS.sanitize(html), created: Date.now(), updated: Date.now() };
+      return save().then(function () { return KAS.db.put('documents', d); })
+        .then(function () { return refreshList(d.id); }).then(function () { open(d); location.hash = '#/writer'; });
+    },
     init: function () {
       ed = $('#wEditor');
       try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}

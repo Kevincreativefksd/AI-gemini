@@ -1,12 +1,13 @@
 window.KAS = window.KAS || {};
 (function () {
   var ROUTES = [
-    { id: 'dashboard', label: 'Beranda' }, { id: 'chat', label: 'AI Chat' }, { id: 'writer', label: 'AI Writer' },
-    { id: 'image', label: 'AI Image' }, { id: 'voice', label: 'AI Voice' }, { id: 'settings', label: 'Pengaturan' }
+    { id: 'dashboard', label: 'Beranda' }, { id: 'chat', label: 'AI Chat', short: 'Chat' }, { id: 'writer', label: 'AI Writer', short: 'Tulis' },
+    { id: 'reels', label: 'Naskah Reels', short: 'Reels' }, { id: 'image', label: 'AI Image', short: 'Gambar' }, { id: 'voice', label: 'AI Voice', short: 'Suara' },
+    { id: 'settings', label: 'Pengaturan', short: 'Atur' }
   ];
-  function build(box) {
+  function build(box, compact) {
     ROUTES.forEach(function (r) {
-      var a = document.createElement('a'); a.href = '#/' + r.id; a.dataset.route = r.id; a.textContent = r.label; box.appendChild(a);
+      var a = document.createElement('a'); a.href = '#/' + r.id; a.dataset.route = r.id; a.textContent = compact && r.short || r.label; box.appendChild(a);
     });
   }
   function current() {
@@ -20,5 +21,5 @@ window.KAS = window.KAS || {};
     window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('kas:route', { detail: id }));
   }
-  KAS.nav = { init: function () { build(KAS.$('#navSide')); build(KAS.$('#navBottom')); window.addEventListener('hashchange', show); show(); } };
+  KAS.nav = { init: function () { build(KAS.$('#navSide')); build(KAS.$('#navBottom'), true); window.addEventListener('hashchange', show); show(); } };
 })();
