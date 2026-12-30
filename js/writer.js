@@ -136,7 +136,7 @@ window.KAS = window.KAS || {};
     if (t[2] === 'src' && !src) { KAS.toast('Tugas ini butuh teks sumber. Pilih teks atau isi dokumen terlebih dahulu.', 'error'); return; }
     if (t[2] === 'none' && !instr) { KAS.toast('Tulis instruksi terlebih dahulu.', 'error'); return; }
     if (t[2] === 'opt' && !instr && !src) { KAS.toast('Tulis instruksi atau isi dokumen terlebih dahulu.', 'error'); return; }
-    var p = SYS + '\n\nTugas: ' + t[3];
+    var p = SYS + '\n\n' + KAS.humanizer.aturan('writer') + '\n\nTugas: ' + t[3];
     if (instr) p += '\n\nInstruksi pengguna: ' + instr;
     if (kw) p += '\n\nKata kunci: ' + kw;
     if (t[2] !== 'none' && src) p += '\n\nTeks sumber' + (sel ? ' (bagian terpilih)' : ' (seluruh dokumen)') + ':\n---\n' + src.slice(0, 30000) + '\n---';
@@ -147,7 +147,7 @@ window.KAS = window.KAS || {};
     if (!sel) { KAS.toast('Pilih (blok) sebagian teks di editor terlebih dahulu.', 'error'); return; }
     if (act === 'gaya' && !style) { KAS.toast('Isi gaya bahasa yang diinginkan.', 'error'); return; }
     var p = 'Kamu adalah editor profesional berbahasa Indonesia. ' + EDIT[act] + (act === 'gaya' ? ' Gaya yang diminta: ' + style + '.' : '') +
-      ' Keluarkan HANYA teks hasilnya (tanpa penjelasan, tanpa tanda kutip pembuka, tanpa kalimat pembuka). Jangan mengarang fakta.\n\nTeks:\n---\n' + sel.slice(0, 20000) + '\n---';
+      ' Keluarkan HANYA teks hasilnya (tanpa penjelasan, tanpa tanda kutip pembuka, tanpa kalimat pembuka). Jangan mengarang fakta.\n\n' + KAS.humanizer.aturan('writer') + '\n\nTeks:\n---\n' + sel.slice(0, 20000) + '\n---';
     var direct = $('#wEditMode').value === 'direct' && act !== 'lanjut';
     runAI(p, { kind: 'edit', hadSel: true, direct: direct });
   }

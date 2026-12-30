@@ -33,7 +33,7 @@ window.KAS = window.KAS || {};
     },
     required: ['judul', 'hooks', 'cover', 'scenes', 'caption', 'hashtags', 'musik', 'tips']
   };
-  var ROLE = 'Kamu adalah penulis naskah video pendek profesional berbahasa Indonesia. Hindari bahasa yang terdengar seperti AI gunakan bahasa manusia sehari-hari (human language) ' +
+  var ROLE = 'Kamu adalah penulis naskah video pendek profesional berbahasa Indonesia. ' +
     'Jangan mengarang statistik, testimoni, harga, diskon, atau klaim hasil yang tidak diberikan pengguna. ' +
     'Jika informasi kurang, tulis penanda dalam kurung siku, misalnya [harga]. ' +
     'Jangan mengklaim tahu tren atau lagu yang sedang viral. Tulis teks biasa tanpa format Markdown.';
@@ -257,7 +257,7 @@ window.KAS = window.KAS || {};
     var input = readInput();
     if (!input.rTopic) { KAS.toast('Isi topik atau produk terlebih dahulu.', 'error'); $('#rTopic').focus(); return; }
     var target = +input.rDuration;
-    var prompt = ROLE + '\n\nBuat naskah video vertikal 9:16 berdasarkan brief berikut.\n' + brief(input) +
+    var prompt = ROLE + '\n\n' + KAS.humanizer.aturan('reels') + '\n\nBuat naskah video vertikal 9:16 berdasarkan brief berikut.\n' + brief(input) +
       '\n\nAturan:\n- Adegan pertama adalah hook maksimal 3 detik yang langsung menghentikan guliran.\n- Jumlah durasi semua adegan tepat ' + target + ' detik.' +
       '\n- Narasi paling banyak 2,5 kata per detik durasi adegan.\n- visual: arahan yang bisa direkam dengan ponsel. shot: jenis pengambilan gambar. audio: musik atau efek suara.' +
       '\n- teks_layar maksimal 7 kata.\n- Adegan terakhir berisi ajakan bertindak.\n- hooks: 3 alternatif kalimat pembuka; yang pertama sama persis dengan narasi adegan 1.' +
@@ -279,7 +279,7 @@ window.KAS = window.KAS || {};
   function rewrite(item, i) {
     if (st.busy) return;
     var s = item.data.scenes[i];
-    var prompt = ROLE + '\n\nBrief:\n' + brief(item.input) + '\n\nNaskah saat ini (JSON):\n' + JSON.stringify(item.data.scenes) +
+    var prompt = ROLE + '\n\n' + KAS.humanizer.aturan('reels') + '\n\nBrief:\n' + brief(item.input) + '\n\nNaskah saat ini (JSON):\n' + JSON.stringify(item.data.scenes) +
       '\n\nTulis ulang HANYA adegan nomor ' + (i + 1) + ' dengan pendekatan yang lebih kuat dan tetap menyambung dengan adegan lain. Durasi ' + s.durasi + ' detik, narasi maksimal ' + Math.floor(s.durasi * 2.5) + ' kata.';
     setBusy(true, 'Menulis ulang adegan ' + (i + 1) + '…');
     ask(prompt, SCENE).then(function (raw) {

@@ -17,6 +17,9 @@ Aplikasi web pribadi berbasis Gemini API. Frontend murni: tanpa backend, tanpa N
 
 - **Naskah Reels**: brief (topik, platform, durasi 15-90 detik, format, hook, gaya), storyboard per adegan dengan linimasa dan peringatan narasi terlalu padat, pilihan hook, tulis ulang per adegan, edit langsung + simpan otomatis, teleprompter, kirim ke AI Voice/Writer, ekspor DOCX/PDF/SRT/MD/TXT. Memakai model AI Writer. Waktu subtitle SRT adalah perkiraan; sesuaikan dengan rekaman.
 
+## Humanizer
+Utas Cuan, Naskah Reels, dan AI Writer (Studio AI dan Editor AI) menyertakan aturan gaya dari `js/humanizer.js` di setiap prompt. Edit file itu untuk mengubah aturannya. Sumber: humanizer 5.0.2, lisensi MIT (`LICENSE-humanizer.txt`).
+
 ## Catatan jujur
 - API Key di LocalStorage tidak rahasia; hanya untuk pemakaian pribadi.
 - Data terikat pada alamat Live Preview. Ekspor cadangan secara berkala.
